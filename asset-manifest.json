@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.cd2fd363.css",
-    "main.js": "/static/js/main.eb455108.js",
+    "main.css": "/static/css/main.09184428.css",
+    "main.js": "/static/js/main.834c47d7.js",
     "static/js/787.fecf2837.chunk.js": "/static/js/787.fecf2837.chunk.js",
     "static/media/sidebar2.png": "/static/media/sidebar2.3e4d08db6ebd320b1aac.png",
     "static/media/support2.png": "/static/media/support2.4f4b07741b2382726fc2.png",
@@ -23,12 +23,12 @@
     "static/media/fira-sans-greek-ext-400-normal.woff": "/static/media/fira-sans-greek-ext-400-normal.6b47ce752a20db9bcf65.woff",
     "static/media/fira-sans-vietnamese-400-normal.woff": "/static/media/fira-sans-vietnamese-400-normal.35786a1075b07b5ef41a.woff",
     "index.html": "/index.html",
-    "main.cd2fd363.css.map": "/static/css/main.cd2fd363.css.map",
-    "main.eb455108.js.map": "/static/js/main.eb455108.js.map",
+    "main.09184428.css.map": "/static/css/main.09184428.css.map",
+    "main.834c47d7.js.map": "/static/js/main.834c47d7.js.map",
     "787.fecf2837.chunk.js.map": "/static/js/787.fecf2837.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.cd2fd363.css",
-    "static/js/main.eb455108.js"
+    "static/css/main.09184428.css",
+    "static/js/main.834c47d7.js"
   ]
 }
