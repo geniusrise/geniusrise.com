@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/static/css/main.8f9839f8.css",
-    "main.js": "/static/js/main.27fddd29.js",
+    "main.css": "/static/css/main.8da2b832.css",
+    "main.js": "/static/js/main.3bda1537.js",
     "static/js/787.fecf2837.chunk.js": "/static/js/787.fecf2837.chunk.js",
-    "static/media/sidebar2.png": "/static/media/sidebar2.3e4d08db6ebd320b1aac.png",
-    "static/media/support2.png": "/static/media/support2.4f4b07741b2382726fc2.png",
     "static/media/logo.png": "/static/media/logo.f93d8166f2222cc253ab.png",
     "static/media/lol-613c6c73-733a-4198-a5c7-8d15636971d1.jpg": "/static/media/lol-613c6c73-733a-4198-a5c7-8d15636971d1.64adeee5dbd82beedffe.jpg",
     "static/media/lol-20020e97-e56d-4ce9-b370-d0583dac0885.jpg": "/static/media/lol-20020e97-e56d-4ce9-b370-d0583dac0885.e373692755bf6f5cb7fb.jpg",
     "static/media/lol-de9e79c5-2e9b-4742-9b7b-afa97c21f881.jpg": "/static/media/lol-de9e79c5-2e9b-4742-9b7b-afa97c21f881.499ca22e36424fcb9d9b.jpg",
+    "static/media/lol-48b4bdee-fdaf-4a44-9910-25f55b502dd3.jpg": "/static/media/lol-48b4bdee-fdaf-4a44-9910-25f55b502dd3.503fc0ec0d753306ec3a.jpg",
+    "static/media/lol-2da1b021-5816-47a9-8d40-380218a75409.jpg": "/static/media/lol-2da1b021-5816-47a9-8d40-380218a75409.85439441c65045fa37b3.jpg",
     "static/media/fira-sans-latin-ext-400-normal.woff2": "/static/media/fira-sans-latin-ext-400-normal.de53e7e7580bf5bc0690.woff2",
     "static/media/fira-sans-latin-ext-400-normal.woff": "/static/media/fira-sans-latin-ext-400-normal.5c5465f5a71c5db70a1e.woff",
     "static/media/fira-sans-latin-400-normal.woff2": "/static/media/fira-sans-latin-400-normal.684226288210a40c6acc.woff2",
@@ -24,12 +24,12 @@
     "static/media/fira-sans-greek-ext-400-normal.woff": "/static/media/fira-sans-greek-ext-400-normal.6b47ce752a20db9bcf65.woff",
     "static/media/fira-sans-vietnamese-400-normal.woff": "/static/media/fira-sans-vietnamese-400-normal.35786a1075b07b5ef41a.woff",
     "index.html": "/index.html",
-    "main.8f9839f8.css.map": "/static/css/main.8f9839f8.css.map",
-    "main.27fddd29.js.map": "/static/js/main.27fddd29.js.map",
+    "main.8da2b832.css.map": "/static/css/main.8da2b832.css.map",
+    "main.3bda1537.js.map": "/static/js/main.3bda1537.js.map",
     "787.fecf2837.chunk.js.map": "/static/js/787.fecf2837.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.8f9839f8.css",
-    "static/js/main.27fddd29.js"
+    "static/css/main.8da2b832.css",
+    "static/js/main.3bda1537.js"
   ]
 }
