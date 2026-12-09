@@ -38,7 +38,7 @@ CI=false yarn build
 rm -f build/static/js/*.map build/static/css/*.map
 cp build/index.html build/404.html            # SPA routing on Pages
 printf 'geniusrise.com\n' > build/CNAME
-npx gh-pages -d build --nojekyll
+npx gh-pages -d build
 ```
 
 Previous versions: `v1-cra-final` (2023 console with live backend), tag history for the static landing page.
