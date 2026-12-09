@@ -1,5 +1,5 @@
 import { AxiosResponse } from "axios"
-import axios from "axios"
+import { store, ok, create, update, remove } from "./store"
 
 interface App {
     uuid: string
@@ -17,62 +17,39 @@ interface AppDelete {
     secret_key: string
 }
 
-const apiClient = () =>
-    axios.create({
-        baseURL: `${process.env.REACT_APP_BACKEND_BASE_URL}/api/v1/user`,
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${globalThis.accessToken}`,
-        },
-        withCredentials: false,
-    })
 
-// List Apps
+// Demo data: the managed backend is gone, these operate on a local seeded store.
+
 async function getApp(): Promise<AxiosResponse<App[]>> {
-    try {
-        const response = await apiClient().get<App[]>("/app")
-        console.debug("getApp response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in getApp:", error)
-        throw error
-    }
+    return ok(store.apps.filter(a => a.is_active !== null))
 }
 
-// Create App
 async function createApp(appData: App): Promise<AxiosResponse<App>> {
-    try {
-        const response = await apiClient().post<App>("/app", appData)
-        console.debug("createApp response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in createApp:", error)
-        throw error
+    const chars = "abcdefghijklmnopqrstuvwxyz0123456789"
+    const record: App = {
+        ...appData,
+        uuid: crypto.randomUUID(),
+        created_at: new Date().toISOString(),
+        modified_at: new Date().toISOString(),
+        secret_key: "grsk_" + Array.from({ length: 40 }, () => chars[Math.floor(Math.random() * chars.length)]).join(""),
+        last_used: new Date().toISOString(),
     }
+    store.apps.unshift(record)
+    return ok(record)
 }
 
-// Update App
 async function updateApp(appData: AppDelete): Promise<AxiosResponse<App>> {
-    try {
-        const response = await apiClient().put<App>("/app", appData)
-        console.debug("updateApp response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in updateApp:", error)
-        throw error
-    }
+    const found = store.apps.find(a => a.secret_key === appData.secret_key)
+    if (!found) return Promise.reject(new Error("not found"))
+    Object.assign(found, { modified_at: new Date().toISOString() })
+    return ok(found)
 }
 
-// Delete App
 async function deleteApp(appData: AppDelete): Promise<AxiosResponse<void>> {
-    try {
-        const response = await apiClient().delete<void>("/app", { data: appData })
-        console.debug("deleteApp response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in deleteApp:", error)
-        throw error
-    }
+    const i = store.apps.findIndex(a => a.secret_key === appData.secret_key)
+    if (i === -1) return Promise.reject(new Error("not found"))
+    store.apps.splice(i, 1)
+    return ok(undefined as any)
 }
 
 export { getApp, createApp, updateApp, deleteApp }

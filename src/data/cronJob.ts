@@ -1,4 +1,5 @@
-import axios, { AxiosResponse } from "axios"
+import { AxiosResponse } from "axios"
+import { store, ok, list, create, read, update, remove, logsFor } from "./store"
 
 interface CronJob {
     uuid: string
@@ -24,88 +25,31 @@ interface CronJobIdentifier {
     cloud: string
 }
 
-const url = "https://api.geniusrise.com/api/v1/cronjobs"
 
-const apiClient = () =>
-    axios.create({
-        baseURL: url,
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${globalThis.accessToken}`,
-        },
-        withCredentials: false,
-    })
+// Demo data: the managed backend is gone, these operate on a local seeded store.
 
-// List CronJobs
 async function listCronJobs(): Promise<AxiosResponse<CronJob[]> | null> {
-    try {
-        const response = await apiClient().get<CronJob[]>("")
-        console.debug("listCronJobs response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in listCronJobs:", error)
-        return null
-    }
+    return list("cronjobs")
 }
 
-// Create CronJob
-async function createCronJob(cronJobData: CronJobCreate): Promise<AxiosResponse<CronJob> | null> {
-    try {
-        const response = await apiClient().post<CronJob>("/", cronJobData)
-        console.debug("createCronJob response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in createCronJob:", error)
-        return null
-    }
+async function createCronJob(data: CronJobCreate): Promise<AxiosResponse<CronJob> | null> {
+    return create("cronjobs", data.task)
 }
 
-// Read CronJob
 async function readCronJob(identifier: string, cloud: string): Promise<AxiosResponse<CronJob> | null> {
-    try {
-        const response = await apiClient().get<CronJob>(`/${identifier}/${cloud}/get`)
-        console.debug("readCronJob response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in readCronJob:", error)
-        return null
-    }
+    return read("cronjobs", identifier)
 }
 
-// Update CronJob
-async function updateCronJob(identifier: string, cronJobData: CronJobIdentifier): Promise<AxiosResponse<CronJob> | null> {
-    try {
-        const response = await apiClient().put<CronJob>(`/${identifier}`, cronJobData)
-        console.debug("updateCronJob response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in updateCronJob:", error)
-        return null
-    }
+async function updateCronJob(identifier: string, data: CronJobIdentifier): Promise<AxiosResponse<CronJob> | null> {
+    return update("cronjobs", identifier, data)
 }
 
-// Delete CronJob
-async function deleteCronJob(cronJobData: CronJobIdentifier): Promise<AxiosResponse<void> | null> {
-    try {
-        const response = await apiClient().delete<void>(`/${cronJobData.identifier}/${cronJobData.cloud}/delete`)
-        console.debug("deleteCronJob response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in deleteCronJob:", error)
-        return null
-    }
+async function deleteCronJob(data: CronJobIdentifier): Promise<AxiosResponse<void> | null> {
+    return remove("cronjobs", data.identifier)
 }
 
-// CronJob Logs
 async function getCronJobLogs(identifier: string, cloud: string): Promise<AxiosResponse<string> | null> {
-    try {
-        const response = await apiClient().get<string>(`/${identifier}/${cloud}/logs`)
-        console.debug("getCronJobLogs response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in getCronJobLogs:", error)
-        return null
-    }
+    return logsFor(identifier)
 }
 
 export { listCronJobs, createCronJob, readCronJob, updateCronJob, deleteCronJob, getCronJobLogs }

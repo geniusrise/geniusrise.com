@@ -1,12 +1,16 @@
 import React from "react"
 import "./App.css"
-import "@fontsource/fira-sans"
+import "@fontsource/space-grotesk/400.css"
+import "@fontsource/space-grotesk/500.css"
+import "@fontsource/space-grotesk/700.css"
+import "@fontsource/jetbrains-mono/400.css"
+import "@fontsource/jetbrains-mono/700.css"
 
 import { Amplify } from "aws-amplify"
 import { listener, start } from "./data/login/login"
 import { Hub } from "aws-amplify"
 
-import "./login.css"
+import "./edge.css"
 import Everything from "./containers/everything/everything"
 import config from "./aws-exports"
 import { SupportContentProvider } from "./support/support"

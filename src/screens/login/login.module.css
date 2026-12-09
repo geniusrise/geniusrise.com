@@ -1,0 +1,73 @@
+.login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--edge-bg);
+    background-image:
+        linear-gradient(var(--edge-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--edge-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+}
+.panel {
+    width: 420px;
+    max-width: calc(100vw - 2rem);
+    padding: 2.5rem;
+    background: var(--edge-surface);
+    border: 1px solid var(--edge-line);
+    box-shadow: 10px 10px 0 var(--edge-surface-2);
+}
+.kicker {
+    font-family: var(--edge-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--edge-accent);
+}
+.panel h1 {
+    font-size: 2.4rem;
+    margin: 0.5rem 0 0.5rem;
+    letter-spacing: -0.03em;
+}
+.lead {
+    color: var(--edge-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0 0 1.75rem;
+}
+.panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.panel input {
+    background: var(--edge-surface-2);
+    border: 1px solid var(--edge-line);
+    border-radius: 0;
+    color: var(--edge-text);
+    font-family: var(--edge-mono);
+    font-size: 0.85rem;
+    padding: 0.75rem 0.9rem;
+    outline: none;
+    margin-bottom: 1rem;
+}
+.panel input:focus {
+    border-color: var(--edge-accent);
+}
+.panel button {
+    font-family: var(--edge-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.85rem 1.25rem;
+    border: 1px solid var(--edge-accent);
+    background: var(--edge-accent);
+    color: #0b0b0d !important;
+    font-weight: 700;
+    border-radius: 0;
+    cursor: pointer;
+}
+.panel button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--edge-accent);
+}

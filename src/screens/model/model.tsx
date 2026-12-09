@@ -6,7 +6,6 @@ import { Cell, Grid } from "styled-css-grid"
 import { l, xl } from "../../utils"
 import { Link } from "react-router-dom"
 import { SupportContentContext } from "../../support/support"
-import banners from "../../data/banners.json"
 import cards from "../../config/model_cards.json"
 import Markdown from "react-markdown"
 import axios from "axios"
@@ -15,10 +14,7 @@ interface Props {
     model: ModelType
 }
 
-const getRandomImage = (): string => {
-    const randomIndex = Math.floor(Math.random() * banners.length)
-    return banners[randomIndex]
-}
+const getRandomImage = (): string => ""
 
 function Model({ model }: Props) {
     const [markdownContent, setMarkdownContent] = useState<string>("")
@@ -40,6 +36,10 @@ function Model({ model }: Props) {
     useEffect(() => {
         // @ts-ignore
         const cardFileName = cards[model.model_name]
+        if (!cardFileName) {
+            setMarkdownContent(`# ${model.name}\n\n${model.description}\n\nNo model card is bundled for this model.`)
+            return
+        }
         axios
             .get(`/model_cards/${cardFileName}`)
             .then(response => setMarkdownContent(response.data))

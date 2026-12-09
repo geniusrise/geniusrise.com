@@ -1,4 +1,5 @@
-import axios, { AxiosResponse } from "axios"
+import { AxiosResponse } from "axios"
+import { store, ok, list, create, read, update, remove, logsFor } from "./store"
 
 interface Job {
     uuid: string
@@ -23,88 +24,31 @@ interface JobIdentifier {
     cloud: string
 }
 
-const url = "https://api.geniusrise.com/api/v1/jobs"
 
-const apiClient = () =>
-    axios.create({
-        baseURL: url,
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${globalThis.accessToken}`,
-        },
-        withCredentials: false,
-    })
+// Demo data: the managed backend is gone, these operate on a local seeded store.
 
-// List Jobs
 async function listJobs(): Promise<AxiosResponse<Job[]> | null> {
-    try {
-        const response = await apiClient().get<Job[]>("")
-        console.debug("listJobs response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in listJobs:", error)
-        return null
-    }
+    return list("jobs")
 }
 
-// Create Job
-async function createJob(jobData: JobCreate): Promise<AxiosResponse<Job> | null> {
-    try {
-        const response = await apiClient().post<Job>("/1", jobData)
-        console.debug("createJob response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in createJob:", error)
-        return null
-    }
+async function createJob(data: JobCreate): Promise<AxiosResponse<Job> | null> {
+    return create("jobs", data.task)
 }
 
-// Read Job
 async function readJob(identifier: string, cloud: string): Promise<AxiosResponse<Job> | null> {
-    try {
-        const response = await apiClient().get<Job>(`/${identifier}/${cloud}/get`)
-        console.debug("readJob response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in readJob:", error)
-        return null
-    }
+    return read("jobs", identifier)
 }
 
-// Update Job
-async function updateJob(identifier: string, jobData: JobIdentifier): Promise<AxiosResponse<Job> | null> {
-    try {
-        const response = await apiClient().put<Job>(`/${identifier}`, jobData)
-        console.debug("updateJob response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in updateJob:", error)
-        return null
-    }
+async function updateJob(identifier: string, data: JobIdentifier): Promise<AxiosResponse<Job> | null> {
+    return update("jobs", identifier, data)
 }
 
-// Delete Job
-async function deleteJob(jobData: JobIdentifier): Promise<AxiosResponse<void> | null> {
-    try {
-        const response = await apiClient().delete<void>(`/${jobData.identifier}/${jobData.cloud}/delete`)
-        console.debug("deleteJob response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in deleteJob:", error)
-        return null
-    }
+async function deleteJob(data: JobIdentifier): Promise<AxiosResponse<void> | null> {
+    return remove("jobs", data.identifier)
 }
 
-// Job Logs
 async function getJobLogs(identifier: string, cloud: string): Promise<AxiosResponse<string> | null> {
-    try {
-        const response = await apiClient().get<string>(`/${identifier}/${cloud}/logs`)
-        console.debug("getJobLogs response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in getJobLogs:", error)
-        return null
-    }
+    return logsFor(identifier)
 }
 
 export { listJobs, createJob, readJob, updateJob, deleteJob, getJobLogs }

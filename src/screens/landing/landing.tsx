@@ -1,153 +1,199 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 
+import { Cell, Grid } from "styled-css-grid"
+import { functions } from "../../config/navigation"
+import { getMockUser } from "../../mockAuth"
 import styles from "./landing.module.css"
-import { Cell, Grid } from 'styled-css-grid'
-import logo from "../../assets/logo1.png"
-import logoText from "../../assets/geniusrise_text_dark.png"
-import { functions } from '../../config/navigation'
-import { Link } from 'react-router-dom'
-import { Content, Modal } from 'react-bulma-components'
-import { device, s, m, xl } from "../../utils/responsive"
-import { Authenticator, withAuthenticator } from "@aws-amplify/ui-react"
+
+const terminal = [
+    "$ geniusrise deploy --model llama-3.1-8b-instruct --gpu a100 --cloud aws",
+    "▸ resolving recipe  ·  vLLM  ·  fp8  ·  gpu.a100.1",
+    "▸ provisioning node in aws-ap-south-1",
+    "▸ pulling weights  ██████████████████  100%",
+    "▸ uvicorn listening on 0.0.0.0:8080",
+    "",
+    "$ curl https://your-endpoint/v1/chat/completions \\",
+    "    -H 'Authorization: Bearer grsk_••••••••••••••••' \\",
+    "    -d '{\"model\": \"llama-3.1-8b-instruct\", \"messages\": [...]}'",
+    "",
+    "200 OK   42ms   tokens_in=118  tokens_out=64",
+    "✓ 2 pods live   ·   budget 34% used   ·   spot with on-demand fallback",
+]
+
+const pillars = [
+    {
+        n: "01",
+        title: "any model",
+        body: "Text, vision, audio, speech and embeddings. Pick from the catalog or point at your own Hugging Face weights.",
+    },
+    {
+        n: "02",
+        title: "any task",
+        body: "Chat, classification, summarization, translation, transcription, text to speech: each one is a ready-made deployment recipe.",
+    },
+    {
+        n: "03",
+        title: "your hardware",
+        body: "Your cloud account or your own machines. GPUs dial out over mTLS, so nodes behind NAT work without inbound ports.",
+    },
+    {
+        n: "04",
+        title: "hard budget",
+        body: "One budget number. Alert at 80%, freeze scale-ups at 90%, scale to zero at 95%. Spot instances with on-demand fallback.",
+    },
+]
+
+const categories = ["text", "vision", "audio"] as const
 
 const Landing = () => {
+    const [signedIn, setSignedIn] = useState(false)
+    useEffect(() => setSignedIn(getMockUser() !== null), [])
 
-    const [login, setLogin] = useState(false)
+    const tasks = categories.flatMap(c => functions[c].filter((f: any) => f.enabled))
 
     return (
-        <div className={styles.container}>
-            <div className={styles.banner}>
-                <Grid columns={device === "smartphone" ? 1 : device === "tablet" ? 1 : 10} className={styles.header}>
-                    <Cell width={1}></Cell>
-                    <Cell width={1} className={styles.logo} center middle><img src={logo}></img></Cell>
-                    <Cell width={2} className={styles.logoText} center middle><img src={logoText}></img></Cell>
-                    <Cell width={1}></Cell>
-                    <Cell width={5} center middle>
-                        <Grid columns={device === "smartphone" ? 3 : device === "tablet" ? 3 : 5} className={styles.headerElements}>
-                            <Cell width={device === "smartphone" ? 0 : device === "tablet" ? 0 : 2}></Cell>
-                            <Cell className={styles.headerElementRegister} center middle><Link to="/login">Sign up</Link></Cell>
-                            <Cell className={styles.headerElementRegister} center middle><Link to="/TXTCLASS">Catalog</Link></Cell>
-                        </Grid>
-                    </Cell>
-                </Grid>
-                <div>
-                </div>
-                <div className={styles.heroheaderbanner}>
-                    <h1>AI has landed</h1>
-                    <h3>Build, experiment, deploy</h3>
-                    {/* <ul>
-                        <li>Host Inference APIs on any model</li>
-                        <li>Perform Bulk Inference on any model</li>
-                        <li>Fine Tune any model with any dataset</li>
-                        <li>Use any cloud service</li>
-                    </ul> */}
-                </div>
-            </div>
-            <div>
-                <Grid columns={xl ? 3 : m ? 2 : 1} className={styles.heroTasks}>
-                    <Cell className={styles.heroTask}>
-                        <Content>
-                            <h1>Text</h1>
-                            <p>Empower your app with all of human knowledge.</p>
-                            <Grid columns={m ? 3 : 2}>
-                                {functions.text.map((f: any) => {
-                                    return (
-                                        <Cell center middle className={styles.gridElement}><Link to={f.function_name}>{f.name}</Link></Cell>
-                                    )
-                                })}
-                                <Cell center middle className={styles.gridElementYour}>Your Model</Cell>
-                            </Grid>
-                        </Content>
-                    </Cell>
-                    <Cell className={styles.heroTask}>
-                        <Content>
-                            <h1>Vision</h1>
-                            <p>Make your apps see the world and make sense of it.</p>
-                            <Grid columns={m ? 3 : 2}>
-                                {functions.vision.map((f: any) => {
-                                    return (
-                                        <Cell center middle className={styles.gridElement}><Link to="/TXTCLASS">{f.name}</Link></Cell>
-                                    )
-                                })}
-                                <Cell center middle className={styles.gridElementYour}>Your Model</Cell>
-                            </Grid>
-                        </Content>
-                    </Cell>
-                    <Cell className={styles.heroTask}>
-                        <Content>
-                            <h1>Audio</h1>
-                            <p>Enable your apps to interact with humans seamlessly.</p>
-                            <Grid columns={m ? 3 : 2}>
-                                {functions.audio.map((f: any) => {
-                                    return (
-                                        <Cell center middle className={styles.gridElement}><Link to="/TXTCLASS">{f.name}</Link></Cell>
-                                    )
-                                })}
-                                <Cell center middle className={styles.gridElementYour}>Your Model</Cell>
-                            </Grid>
-                        </Content>
-                    </Cell>
-                </Grid>
-                <Grid className={styles.heroTasks} columns={1}>
-                    <Cell className={styles.heroTask}>
-                        <Content>
-                            <h1>Data</h1>
-                            <p>Get access to various datasets with one click via our data partners.</p>
-                            <Grid columns={m ? 3 : 2}>
-                                <Cell center middle className={styles.gridElement}>Open datasets</Cell>
-                                <Cell center middle className={styles.gridElement}>Premium datasets</Cell>
-                                <Cell center middle className={styles.gridElement}>Scraped websites</Cell>
-                                <Cell center middle className={styles.gridElement}>Data Connectors</Cell>
-                                <Cell center middle className={styles.gridElementYour}>Custom requests</Cell>
-                                <Cell center middle className={styles.gridElementYour}>Your Data</Cell>
-                            </Grid>
-                        </Content>
-                    </Cell>
-                </Grid>
-                <Grid className={styles.heroTasks} columns={1}>
-                    <Cell className={styles.heroTask}>
-                        <Content>
-                            <h1>Compute</h1>
-                            <p>Deploy models anywhere.</p>
-                            <Grid columns={m ? 3 : 2}>
-                                <Cell center middle className={styles.gridElement}>E2E Networks</Cell>
-                                <Cell center middle className={styles.gridElement}>Runpod</Cell>
-                                <Cell center middle className={styles.gridElement}>AWS</Cell>
-                                <Cell center middle className={styles.gridElement}>Azure</Cell>
-                                <Cell center middle className={styles.gridElement}>Google Cloud</Cell>
-                                <Cell center middle className={styles.gridElementYour}>Your Infrastructure</Cell>
-                            </Grid>
-                        </Content>
-                    </Cell>
-                </Grid>
-                <Grid className={styles.heroTasks} columns={1}>
-                    <Cell className={styles.heroTask}>
-                        <Content>
-                            <h1>Open Source</h1>
-                            <p>Our framework and a large part of our libraries are Open Source.</p>
-                            <Grid columns={m ? 3 : 2}>
-                                <Cell center middle className={styles.gridElement}><Link to="https://geniusrise.ai" target="_blank" rel="noopener noreferrer">Framework</Link></Cell>
-                                <Cell center middle className={styles.gridElement}><Link to="https://docs.geniusrise.ai" target="_blank" rel="noopener noreferrer">Documentation</Link></Cell>
-                                <Cell center middle className={styles.gridElement}><Link to="https://github.com/geniusrise" target="_blank" rel="noopener noreferrer">Github</Link></Cell>
-                            </Grid>
-                        </Content>
-                    </Cell>
-                </Grid>
-                <footer className={styles.footer}>
-                    <div className={styles.herofooterbanner}>
-                        <h1>The world is yours to build</h1>
+        <div className={styles.page}>
+            <header className={styles.topbar}>
+                <Link to="/" className={styles.wordmark}>
+                    geniusrise<span className={styles.cursor}>▮</span>
+                </Link>
+                <nav className={styles.nav}>
+                    <a href="#tasks">tasks</a>
+                    <a href="#how">how it works</a>
+                    <a href="https://docs.geniusrise.com">docs</a>
+                    <a href="https://github.com/geniusrise/geniusrise">github</a>
+                </nav>
+                <Link to={signedIn ? "/" : "/login"} className={styles.cta}>
+                    {signedIn ? "open dashboard →" : "open console →"}
+                </Link>
+            </header>
+
+            <section className={styles.hero}>
+                <div className={styles.heroCopy}>
+                    <span className={styles.kicker}>// open models · your infrastructure · apache-2.0</span>
+                    <h1>
+                        RUN OPEN MODELS
+                        <br />
+                        ON YOUR OWN
+                        <br />
+                        <em>HARDWARE.</em>
+                    </h1>
+                    <p className={styles.lead}>
+                        One binary, one yaml, one OpenAI-compatible endpoint. Deploy LLMs, speech and vision models to your cloud or homelab,
+                        autoscaled inside a budget you set.
+                    </p>
+                    <div className={styles.actions}>
+                        <Link to={signedIn ? "/" : "/login"} className={styles.primary}>
+                            {signedIn ? "dashboard →" : "try the console →"}
+                        </Link>
+                        <a href="https://docs.geniusrise.com/quickstart/" className={styles.ghost}>
+                            quickstart
+                        </a>
                     </div>
-                    <Grid columns={3} className={styles.footerGrid}>
-                        <Cell center middle><Link to="https://github.com/geniusrise" target="_blank" rel="noopener noreferrer">GitHub</Link></Cell>
-                        <Cell center middle><Link to="https://www.crunchbase.com/organization/geniusrise" target="_blank" rel="noopener noreferrer">Crunchbase</Link></Cell>
-                        <Cell center middle><Link to="https://in.linkedin.com/company/geniusrise" target="_blank" rel="noopener noreferrer">LinkedIn</Link></Cell>
-                        <Cell center middle><Link to="https://docs.geniusrise.ai" target="_blank" rel="noopener noreferrer">Documentation</Link></Cell>
-                        <Cell center middle><Link to="https://huggingface.co/geniusrise" target="_blank" rel="noopener noreferrer">Huggingface</Link></Cell>
-                        <Cell center middle><Link to="#">Privacy Policy</Link></Cell>
-                    </Grid>
-                </footer>
+                    <div className={styles.stats}>
+                        <div>
+                            <strong>{tasks.length}</strong>
+                            <span>tasks</span>
+                        </div>
+                        <div>
+                            <strong>100k+</strong>
+                            <span>models</span>
+                        </div>
+                        <div>
+                            <strong>5</strong>
+                            <span>clouds</span>
+                        </div>
+                        <div>
+                            <strong>0</strong>
+                            <span>data sent to us</span>
+                        </div>
+                    </div>
+                </div>
+                <pre className={styles.term}>
+                    <code>
+                        {terminal.map((line, i) => (
+                            <span key={i} className={styles.line} style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
+                                {line || " "}
+                            </span>
+                        ))}
+                    </code>
+                </pre>
+            </section>
+
+            <div className={styles.ticker} aria-hidden="true">
+                <div className={styles.tickerTrack}>
+                    {[...tasks, ...tasks].map((t: any, i: number) => (
+                        <span key={i}>
+                            {t.function_name} <i>✦</i>
+                        </span>
+                    ))}
+                </div>
             </div>
-        </div >
+
+            <section className={styles.pillars}>
+                {pillars.map(p => (
+                    <div key={p.n} className={styles.pillar}>
+                        <span className={styles.pillarN}>{p.n}</span>
+                        <h3>{p.title}</h3>
+                        <p>{p.body}</p>
+                    </div>
+                ))}
+            </section>
+
+            <section id="tasks" className={styles.tasks}>
+                <div className={styles.sectionHead}>
+                    <h2>task index</h2>
+                    <span className={styles.kicker}>// {tasks.length} deployable recipes · click to open in the console</span>
+                </div>
+                {categories.map(c => (
+                    <div key={c} className={styles.taskGroup}>
+                        <span className={styles.taskCat}>{c}</span>
+                        <Grid columns={c === "text" ? 5 : "repeat(auto-fit, minmax(180px, 1fr))"} gap="1px">
+                            {functions[c]
+                                .filter((f: any) => f.enabled)
+                                .map((f: any) => (
+                                    <Cell key={f.function_name}>
+                                        <Link to={f.link} className={styles.task}>
+                                            <span className={styles.taskCode}>{f.function_name}</span>
+                                            <span className={styles.taskName}>{f.name}</span>
+                                        </Link>
+                                    </Cell>
+                                ))}
+                        </Grid>
+                    </div>
+                ))}
+            </section>
+
+            <section id="how" className={styles.how}>
+                <div className={styles.sectionHead}>
+                    <h2>how it works</h2>
+                </div>
+                <div className={styles.steps}>
+                    {[
+                        ["01", "pick", "Choose a task and a model from the catalog, or bring your own weights."],
+                        ["02", "size", "A recipe catalog picks the engine, the quantization and the cheapest GPU class."],
+                        ["03", "deploy", "The gateway bootstraps in your cloud. Nodes dial out over mTLS: no inbound ports."],
+                        ["04", "call", "Point any OpenAI-compatible client at your endpoint with an API key."],
+                    ].map(([n, t, d]) => (
+                        <div key={n} className={styles.step}>
+                            <span>{n}</span>
+                            <h4>{t}</h4>
+                            <p>{d}</p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <footer className={styles.footer}>
+                <span className={styles.kicker}>apache-2.0</span>
+                <a href="https://github.com/geniusrise/geniusrise">geniusrise/geniusrise</a>
+                <a href="https://docs.geniusrise.com">docs.geniusrise.com</a>
+                <a href="https://huggingface.co/geniusrise">huggingface.co/geniusrise</a>
+                <span className={styles.push} />
+                <span className={styles.kicker}>© {new Date().getFullYear()} geniusrise</span>
+            </footer>
+        </div>
     )
 }
 

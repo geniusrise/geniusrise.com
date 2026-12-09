@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from "react"
 import { Grid, Cell } from "styled-css-grid"
-import { Routes, Route } from "react-router-dom"
+import { Navigate, Routes, Route } from "react-router-dom"
 
 import styles from "./everything.module.css"
 import "bulma/css/bulma.min.css"
 import { Modal, Form } from "react-bulma-components"
 import { device, is4K } from "../../utils"
 
-import { Auth } from "aws-amplify"
+import { getMockUser } from "../../mockAuth"
 import Sidebar from "../sidebar/sidebar"
 import { Support } from "../../support/support"
 import { functions } from "../../config/navigation"
@@ -50,16 +50,12 @@ const Everything = () => {
     //   return () => {}
     // }, [])
 
-    let [loggedIn, setLoggedIn] = useState(false)
+    const [loggedIn] = useState(() => getMockUser() !== null)
+
     useEffect(() => {
-        try {
-            Auth.currentAuthenticatedUser()
-                .then(x => setLoggedIn(true))
-                .catch(x => setLoggedIn(false))
-        } catch {
-            setLoggedIn(false)
-        }
-    }, [])
+        document.body.classList.toggle("no-sidebar", !loggedIn)
+        return () => document.body.classList.remove("no-sidebar")
+    }, [loggedIn])
 
     const [fullWidth, setFullWidth] = useState(styles.fullWidth)
 
@@ -67,14 +63,14 @@ const Everything = () => {
         <div className={styles.everything}>
             <div className={styles.something}>
                 {/* {loggedIn ? <Sidebar></Sidebar> : <></>} */}
-                <Sidebar></Sidebar>
+                {loggedIn ? <Sidebar></Sidebar> : <></>}
                 <Grid>
                     <Cell className={fullWidth}>
                         <Routes>
                             <Route key="/" path="/" element={loggedIn ? <Dashboard /> : <Landing />} />
                             <Route key="/login" path="/login" element={loggedIn ? <Dashboard /> : <Login />} />
                             {Object.entries(config).map(([taskKey, taskConfig], index) => (
-                                <Route key={index} path={`/${taskKey}`} element={<Task props={taskConfig} wide={fullWidth === styles.fullWidth} />} />
+                                <Route key={index} path={`/${taskKey}`} element={loggedIn ? <Task props={taskConfig} wide={fullWidth === styles.fullWidth} /> : <Navigate to="/login" replace />} />
                             ))}
                             {Object.entries(config).map(([taskKey, taskConfig], index) =>
                                 taskConfig.models.map((model, index) => (

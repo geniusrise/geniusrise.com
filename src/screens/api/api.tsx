@@ -11,10 +11,9 @@ import SyntaxHighlighter from "react-syntax-highlighter"
 import { shadesOfPurple } from "react-syntax-highlighter/dist/esm/styles/hljs"
 import { Button, Content } from "react-bulma-components"
 import { Settings, buildInitialState } from "../settings/settings"
-import { withAuthenticator } from "@aws-amplify/ui-react"
+import { withAuthenticator } from "../../mockAuth"
 import { SupportContentContext } from "../../support/support"
 
-import banners from "../../data/banners.json"
 import { createService, readService } from "../../data/service"
 
 interface APIProps {
@@ -33,10 +32,7 @@ function toTitleCase(input: string): string {
         .join(" ") // Join the parts with spaces
 }
 
-const getRandomImage = () => {
-    const randomIndex = Math.floor(Math.random() * banners.length)
-    return banners[randomIndex]
-}
+const getRandomImage = () => ""
 
 const API: React.FC<APIProps> = ({ model }) => {
     const [settingsVisible, setSettingsVisibile] = useState(false)

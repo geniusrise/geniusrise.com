@@ -2,7 +2,7 @@ import React, { useState, useCallback } from "react"
 import { v4 as uuidv4 } from "uuid"
 import axios from "axios"
 import { useDropzone } from "react-dropzone"
-import { withAuthenticator } from "@aws-amplify/ui-react"
+import { withAuthenticator } from "../../mockAuth"
 import Markdown from "react-markdown"
 import styles from "./fineTune.module.css"
 import { Config, data_instructions, fineTuningConfig } from "../../config"
@@ -11,7 +11,6 @@ import SyntaxHighlighter from "react-syntax-highlighter"
 import { shadesOfPurple } from "react-syntax-highlighter/dist/esm/styles/hljs"
 import { Button, Content } from "react-bulma-components"
 
-import banners from "../../data/banners.json"
 import { Settings, buildInitialState } from "../settings/settings"
 import s3 from "aws-sdk/clients/s3"
 import AWS from "aws-sdk"
@@ -22,10 +21,7 @@ interface FineTuneProps {
     task: Config
 }
 
-const getRandomImage = () => {
-    const randomIndex = Math.floor(Math.random() * banners.length)
-    return banners[randomIndex]
-}
+const getRandomImage = () => ""
 
 function toTitleCase(input: string): string {
     return input

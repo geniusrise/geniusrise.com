@@ -1,4 +1,5 @@
-import axios, { AxiosResponse } from "axios"
+import { AxiosResponse } from "axios"
+import { ok } from "./store"
 
 interface User {
     // uuid: string;
@@ -22,63 +23,49 @@ interface UserDelete {
     username: string
 }
 
-// Axios instance for API calls
-const apiClient = () =>
-    axios.create({
-        baseURL: "https://api.geniusrise.com/api/v1/user",
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${globalThis.accessToken}`,
-        },
-        withCredentials: false,
+
+// Demo data: the managed backend is gone, the user is the mock sign-in.
+
+const KEY = "geniusrise.demo.user"
+
+const load = (): User | null => {
+    const raw = localStorage.getItem(KEY)
+    return raw ? (JSON.parse(raw) as User) : null
+}
+
+const persist = (user: User) => localStorage.setItem(KEY, JSON.stringify(user))
+
+async function getUser(username: string): Promise<AxiosResponse<User>> {
+    const found = load()
+    return ok(found && found.username === username ? found : {
+        is_superuser: false,
+        username,
+        first_name: username,
+        last_name: "",
+        frontend_config: { theme: 2 },
+        is_active: true,
+        email: `${username}@geniusrise.com`,
+        is_staff: false,
+        groups: [],
+        user_permissions: [],
     })
-
-// List Users
-async function getUser(username: string): Promise<AxiosResponse<User[]>> {
-    try {
-        const response = await apiClient().get<User[]>(`/${username}`)
-        console.debug("getUser response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in getUser:", error)
-        throw error
-    }
 }
 
-// Create User
 async function createUser(userData: User): Promise<AxiosResponse<User>> {
-    try {
-        const response = await apiClient().post<User>("/", userData)
-        console.debug("createUser response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in createUser:", error)
-        throw error
-    }
+    persist(userData)
+    return ok(userData)
 }
 
-// Update User
 async function updateUser(username: string, userData: User): Promise<AxiosResponse<User>> {
-    try {
-        const response = await apiClient().put<User>(`/${username}`, userData)
-        console.debug("updateUser response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in updateUser:", error)
-        throw error
-    }
+    const found = load()
+    const next = { ...(found ?? {} as User), ...userData, username }
+    persist(next)
+    return ok(next)
 }
 
-// Delete User
 async function deleteUser(userData: UserDelete): Promise<AxiosResponse<void>> {
-    try {
-        const response = await apiClient().delete<void>("/", { data: userData })
-        console.debug("deleteUser response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in deleteUser:", error)
-        throw error
-    }
+    localStorage.removeItem(KEY)
+    return ok(undefined as any)
 }
 
 export { getUser, createUser, updateUser, deleteUser }

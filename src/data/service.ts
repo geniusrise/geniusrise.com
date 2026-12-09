@@ -1,4 +1,5 @@
-import axios, { AxiosResponse } from "axios"
+import { AxiosResponse } from "axios"
+import { store, ok, list, create, read, update, remove, logsFor } from "./store"
 
 interface Service {
     uuid: string
@@ -31,89 +32,36 @@ interface ServiceIdentifier {
     cloud: string
 }
 
-const url = "https://api.geniusrise.com/api/v1/services"
 
-const apiClient = () =>
-    axios.create({
-        baseURL: url,
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${globalThis.accessToken}`,
-        },
-        withCredentials: false,
-    })
+// Demo data: the managed backend is gone, these operate on a local seeded store.
 
-// List Services
 async function listServices(): Promise<AxiosResponse<Service[]> | null> {
-    try {
-        const response = await apiClient().get<Service[]>("")
-        console.debug("listServices response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in listServices:", error)
-        return null
-    }
+    return list("services")
 }
 
-// Create Service
-async function createService(serviceData: ServiceCreate): Promise<AxiosResponse<Service> | null> {
-    try {
-        const response = await apiClient().post<Service>("/1", serviceData)
-        console.debug("createService response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in createService:", error)
-        return null
-    }
+async function createService(data: ServiceCreate): Promise<AxiosResponse<Service> | null> {
+    return create("services", data.task)
 }
 
-// Read Service
 async function readService(identifier: string, cloud: string): Promise<AxiosResponse<Service> | null> {
-    try {
-        const response = await apiClient().get<Service>(`/${identifier}/${cloud}/get`)
-        console.debug("readService response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in readService:", error)
-        return null
-    }
+    return read("services", identifier)
 }
 
-// Update Service
-async function updateService(identifier: string, serviceData: ServiceUpdate): Promise<AxiosResponse<Service> | null> {
-    try {
-        const response = await apiClient().put<Service>(`/${identifier}`, serviceData)
-        console.debug("updateService response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in updateService:", error)
-        return null
-    }
+async function updateService(identifier: string, data: ServiceUpdate): Promise<AxiosResponse<Service> | null> {
+    return update("services", identifier, data)
 }
 
-// Delete Service
-async function deleteService(serviceData: ServiceIdentifier): Promise<AxiosResponse<void> | null> {
-    try {
-        const response = await apiClient().delete<void>(`/${serviceData.identifier}/${serviceData.cloud}/delete`)
-        console.debug("deleteService response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in deleteService:", error)
-        return null
-    }
+async function deleteService(data: ServiceIdentifier): Promise<AxiosResponse<void> | null> {
+    return remove("services", data.identifier)
 }
 
-// Service Logs
 async function getServiceLogs(identifier: string, cloud: string): Promise<AxiosResponse<string> | null> {
-    try {
-        const response = await apiClient().get<string>(`/${identifier}/${cloud}/logs`)
-        console.debug("getServiceLogs response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in getServiceLogs:", error)
-        return null
-    }
+    return logsFor(identifier)
 }
 
-export { listServices, createService, readService, updateService, deleteService, getServiceLogs }
+async function getServiceMetrics(identifier: string): Promise<AxiosResponse<number> | null> {
+    return ok(Math.floor(1200 + Math.random() * 800))
+}
+
+export { getServiceMetrics, listServices, createService, readService, updateService, deleteService, getServiceLogs }
 export type { Service, ServiceCreate, ServiceUpdate, ServiceIdentifier }

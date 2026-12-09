@@ -1,4 +1,5 @@
-import axios, { AxiosResponse } from "axios"
+import { AxiosResponse } from "axios"
+import { store, ok, list, create, read, update, remove, logsFor } from "./store"
 
 interface Deployment {
     uuid: string
@@ -29,88 +30,31 @@ interface DeploymentIdentifier {
     cloud: string
 }
 
-const url = "https://api.geniusrise.com/api/v1/deployments"
 
-const apiClient = () =>
-    axios.create({
-        baseURL: url,
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${globalThis.accessToken}`,
-        },
-        withCredentials: false,
-    })
+// Demo data: the managed backend is gone, these operate on a local seeded store.
 
-// List Deployments
 async function listDeployments(): Promise<AxiosResponse<Deployment[]> | null> {
-    try {
-        const response = await apiClient().get<Deployment[]>("")
-        console.debug("listDeployments response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in listDeployments:", error)
-        return null
-    }
+    return list("deployments")
 }
 
-// Create Deployment
-async function createDeployment(deploymentData: DeploymentCreate): Promise<AxiosResponse<Deployment> | null> {
-    try {
-        const response = await apiClient().post<Deployment>("/", deploymentData)
-        console.debug("createDeployment response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in createDeployment:", error)
-        return null
-    }
+async function createDeployment(data: DeploymentCreate): Promise<AxiosResponse<Deployment> | null> {
+    return create("deployments", data.task)
 }
 
-// Read Deployment
 async function readDeployment(identifier: string, cloud: string): Promise<AxiosResponse<Deployment> | null> {
-    try {
-        const response = await apiClient().get<Deployment>(`/${identifier}/${cloud}/get`)
-        console.debug("readDeployment response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in readDeployment:", error)
-        return null
-    }
+    return read("deployments", identifier)
 }
 
-// Update Deployment
-async function updateDeployment(identifier: string, deploymentData: DeploymentUpdate): Promise<AxiosResponse<Deployment> | null> {
-    try {
-        const response = await apiClient().put<Deployment>(`/${identifier}`, deploymentData)
-        console.debug("updateDeployment response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in updateDeployment:", error)
-        return null
-    }
+async function updateDeployment(identifier: string, data: DeploymentUpdate): Promise<AxiosResponse<Deployment> | null> {
+    return update("deployments", identifier, data)
 }
 
-// Delete Deployment
-async function deleteDeployment(deploymentData: DeploymentIdentifier): Promise<AxiosResponse<void> | null> {
-    try {
-        const response = await apiClient().delete<void>(`/${deploymentData.identifier}/${deploymentData.cloud}/delete`)
-        console.debug("deleteDeployment response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in deleteDeployment:", error)
-        return null
-    }
+async function deleteDeployment(data: DeploymentIdentifier): Promise<AxiosResponse<void> | null> {
+    return remove("deployments", data.identifier)
 }
 
-// Deployment Logs
 async function getDeploymentLogs(identifier: string, cloud: string): Promise<AxiosResponse<string> | null> {
-    try {
-        const response = await apiClient().get<string>(`/${identifier}/${cloud}/logs`)
-        console.debug("getDeploymentLogs response:", response)
-        return response
-    } catch (error) {
-        console.error("Error in getDeploymentLogs:", error)
-        return null
-    }
+    return logsFor(identifier)
 }
 
 export { listDeployments, createDeployment, readDeployment, updateDeployment, deleteDeployment, getDeploymentLogs }

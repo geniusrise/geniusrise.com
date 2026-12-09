@@ -9,69 +9,37 @@ import { device, is4K } from "../../utils"
 import logo from "../../assets/logo.png"
 import styles from "./sidebar.module.css"
 import { functions } from "../../config/navigation"
-import { Auth } from 'aws-amplify';
-import dark from "../../themes/dark"
-import light from "../../themes/light"
-import lightN from "../../themes/lightN"
-import darkBlue from "../../themes/darkBlue"
-import purple from "../../themes/purple"
-import darkBlueN from "../../themes/darkBlueN"
-import purpleN from "../../themes/purpleN"
-import { getUser, updateUser } from "../../data/user"
+import { mockSignOut } from "../../mockAuth"
+import acid from "../../themes/acid"
+import ember from "../../themes/ember"
+import ice from "../../themes/ice"
+import violet from "../../themes/violet"
+
+const themes: any[] = [acid, ember, ice, violet]
+const themeNames = ["acid", "ember", "ice", "violet"]
 
 function useTheme(theme: number) {
-    var t: any = darkBlue
-    if (theme === 0) {
-        t = dark
-    } else if (theme === 1) {
-        t = light
-    } else if (theme === 2) {
-        t = darkBlue
-    } else if (theme === 3) {
-        t = purple
-    } else if (theme === 4) {
-        t = darkBlueN
-    } else if (theme === 5) {
-        t = purpleN
-    } else if (theme == 6) {
-        t = lightN
-    }
-
+    const t = themes[theme % themes.length]
     for (const key in t) {
-        // Update css variables in document's root element
         document.documentElement.style.setProperty(`--${key}`, t[key])
     }
 }
 
 const Sidebar = () => {
-    const [theme, setTheme] = useState(0)
-    const [prevtheme, setPrevTheme] = useState(0)
+    const [theme, setTheme] = useState(() => parseInt(localStorage.getItem("geniusrise.demo.theme") || "0") % 4)
+    const [prevtheme, setPrevTheme] = useState(() => parseInt(localStorage.getItem("geniusrise.demo.theme") || "0") % 4)
     useTheme(theme)
 
     const [activeTab, setActiveTab] = useState("text") // Default tab is 'text'
 
     useEffect(() => {
-        if (theme !== prevtheme) {
-            try {
-                // @ts-ignore
-                updateUser(globalThis.user.username, { frontend_config: { "theme": theme } })
-            } catch (error) { }
-        }
-    }, [theme])
+        // Demo mode: theme is local (localStorage), no user preference to sync.
+        setPrevTheme(theme)
+    }, [])
 
     useEffect(() => {
-        try {
-            // @ts-ignore
-            getUser(globalThis.user.username).then(u => {
-                // @ts-ignore
-                setPrevTheme(parseInt(u.data.frontend_config.theme))
-                // @ts-ignore
-                setTheme(parseInt(u.data.frontend_config.theme))
-            })
-        } catch (error) { }
-
-    }, [globalThis.user])
-
+        setPrevTheme(theme)
+    }, [theme])
 
     const renderFunctions = (category: string) => {
         return (
@@ -129,7 +97,7 @@ const Sidebar = () => {
                     <Cell center middle>
                         <div className={styles.themeSwitcher}>
                             <Link to="/" onClick={() => {
-                                Auth.signOut().then(x => window.location.reload())
+                                mockSignOut(); window.location.assign('/')
                             }}>Logout</Link>
                         </div>
                     </Cell>
@@ -144,8 +112,12 @@ const Sidebar = () => {
                         </div>
                     </Cell>
                     <Cell center middle>
-                        <div className={styles.themeSwitcher} onClick={() => setTheme(theme < 6 ? theme + 1 : 0)}>
-                            <p>Theme</p>
+                        <div className={styles.themeSwitcher} onClick={() => {
+                            const next = (theme + 1) % themes.length
+                            setTheme(next)
+                            localStorage.setItem("geniusrise.demo.theme", String(next))
+                        }}>
+                            <p>theme: {themeNames[theme]}</p>
                         </div>
                     </Cell>
                 </Grid>

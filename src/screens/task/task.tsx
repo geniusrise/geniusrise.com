@@ -10,12 +10,8 @@ import { Button, Card, Content, Form } from "react-bulma-components"
 import { Link } from "react-router-dom"
 import { SupportContentContext } from "../../support/support"
 
-import banners from "../../data/banners.json"
 
-const getRandomImage = () => {
-    const randomIndex = Math.floor(Math.random() * banners.length)
-    return banners[randomIndex]
-}
+const getRandomImage = () => ""
 
 interface Args {
     props: Config

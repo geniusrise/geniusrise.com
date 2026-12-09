@@ -7,6 +7,8 @@
         "@aws-amplify/core": "^5.8.6",
         "@aws-amplify/ui-react": "^5.3.2",
         "@fontsource/fira-sans": "^5.0.17",
+        "@fontsource/jetbrains-mono": "^5.3.1",
+        "@fontsource/space-grotesk": "^5.3.1",
         "@testing-library/jest-dom": "^5.17.0",
         "@testing-library/react": "^13.4.0",
         "@testing-library/user-event": "^13.5.0",
@@ -43,7 +45,7 @@
     "scripts": {
         "build": "react-scripts build",
         "eject": "react-scripts eject",
-        "predeploy": "npm run build",
+        "predeploy": "react-scripts build && cp build/index.html build/404.html && printf 'geniusrise.com\\n' > build/CNAME",
         "deploy": "gh-pages -d build",
         "start": "concurrently --kill-others \"less-watch-compiler --config less-watcher.config.json\" \"react-scripts start\"",
         "test": "react-scripts test",

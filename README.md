@@ -1,46 +1,46 @@
-# Getting Started with Create React App
+# geniusrise.com
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Landing page + console for geniusrise, served from GitHub Pages (custom domain `geniusrise.com`).
 
-## Available Scripts
+Create React App app, TypeScript, bulma + styled-css-grid. No backend: the console runs in **demo mode**.
 
-In the project directory, you can run:
+## Develop
 
-### `npm start`
+```
+yarn install --frozen-lockfile
+yarn start            # less watcher + react-scripts, http://localhost:3000
+CI=false yarn build   # production bundle in build/
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Use `yarn`, not `npm ci`: `package-lock.json` is stale, `yarn.lock` is authoritative.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Demo mode
 
-### `npm test`
+- **Auth** is mocked in `src/mockAuth.tsx`: `/login` stores an email in `localStorage`, no Cognito.
+- **Data** is an in-memory seeded store in `src/data/store.ts` (services, jobs, deployments, cron jobs, API keys),
+  persisted to `localStorage`. Creates and deletes work and survive a reload.
+  The seven `src/data/*.ts` modules keep their original axios-shaped signatures, so the screens are untouched.
+  Reset a demo session with `localStorage.clear()`.
+- `src/aws-exports.js` is a placeholder; Amplify is still configured but unused.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Look
 
-### `npm run build`
+`src/edge.css` is a global skin loaded after the CSS modules: near-black base, one accent, hard corners,
+Space Grotesk for display, JetBrains Mono for metadata. Accent themes live in `src/themes/` (acid, ember, ice, violet),
+cycled from the sidebar. The old photographic banners were removed.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Deploy
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+GitHub Actions is billing-locked, so deploys are a direct push of the build output to `gh-pages`:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+CI=false yarn build
+rm -f build/static/js/*.map build/static/css/*.map
+cp build/index.html build/404.html            # SPA routing on Pages
+printf 'geniusrise.com\n' > build/CNAME
+npx gh-pages -d build --nojekyll
+```
 
-### `npm run eject`
+Previous versions: `v1-cra-final` (2023 console with live backend), tag history for the static landing page.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+Docs: https://docs.geniusrise.com · Main repo: https://github.com/geniusrise/geniusrise

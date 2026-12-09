@@ -10,10 +10,9 @@ import SyntaxHighlighter from "react-syntax-highlighter"
 import { shadesOfPurple } from "react-syntax-highlighter/dist/esm/styles/hljs"
 import { Button, Content } from "react-bulma-components"
 import { Settings, buildInitialState } from "../settings/settings"
-import { withAuthenticator } from "@aws-amplify/ui-react"
+import { withAuthenticator } from "../../mockAuth"
 import AWS from "aws-sdk"
 import { SupportContentContext } from "../../support/support"
-import banners from "../../data/banners.json"
 import { generateName } from "../../utils"
 import { createJob } from "../../data/job"
 import { createService, readService } from "../../data/service"
@@ -23,10 +22,7 @@ interface NotebookProps {
     model: Model
 }
 
-const getRandomImage = () => {
-    const randomIndex = Math.floor(Math.random() * banners.length)
-    return banners[randomIndex]
-}
+const getRandomImage = () => ""
 
 const generateS3BucketUrl = () => {
     const date = new Date()
