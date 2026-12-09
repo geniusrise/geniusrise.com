@@ -14,8 +14,8 @@ import fog from "../../themes/fog"
 import charcoal from "../../themes/charcoal"
 import black from "../../themes/black"
 
-const themes: any[] = [paper, fog, charcoal, black]
-const themeNames = ["paper", "fog", "charcoal", "black"]
+const themes: any[] = [charcoal, black, paper, fog]
+const themeNames = ["charcoal", "black", "paper", "fog"]
 
 function useTheme(theme: number) {
     const t = themes[theme % themes.length]
