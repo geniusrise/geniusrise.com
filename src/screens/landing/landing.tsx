@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 
-import { Cell, Grid } from "styled-css-grid"
 import { functions } from "../../config/navigation"
 import { getMockUser } from "../../mockAuth"
 import styles from "./landing.module.css"
 
 const terminal = [
-    "$ geniusrise deploy --model llama-3.1-8b-instruct --gpu a100 --cloud aws",
+    "$ geniusrise deploy llama-3.1-8b-instruct \\\n    --gpu a100 --cloud aws",
     "▸ resolving recipe  ·  vLLM  ·  fp8  ·  gpu.a100.1",
     "▸ provisioning node in aws-ap-south-1",
     "▸ pulling weights  ██████████████████  100%",
@@ -44,6 +43,13 @@ const pillars = [
     },
 ]
 
+const steps = [
+    ["01", "pick", "Choose a task and a model from the catalog, or bring your own weights."],
+    ["02", "size", "A recipe catalog picks the engine, the quantization and the cheapest GPU class."],
+    ["03", "deploy", "The gateway bootstraps in your cloud. Nodes dial out over mTLS: no inbound ports."],
+    ["04", "call", "Point any OpenAI-compatible client at your endpoint with an API key."],
+]
+
 const categories = ["text", "vision", "audio"] as const
 
 const Landing = () => {
@@ -65,19 +71,19 @@ const Landing = () => {
                     <a href="https://github.com/geniusrise/geniusrise">github</a>
                 </nav>
                 <Link to={signedIn ? "/" : "/login"} className={styles.cta}>
-                    {signedIn ? "open dashboard →" : "open console →"}
+                    {signedIn ? "open dashboard" : "open console"}
                 </Link>
             </header>
 
             <section className={styles.hero}>
-                <div className={styles.heroCopy}>
-                    <span className={styles.kicker}>// open models · your infrastructure · apache-2.0</span>
+                <div>
+                    <span className={styles.kicker}>open models · your infrastructure · apache-2.0</span>
                     <h1>
-                        RUN OPEN MODELS
+                        Run open models
                         <br />
-                        ON YOUR OWN
+                        on your own
                         <br />
-                        <em>HARDWARE.</em>
+                        <em>hardware.</em>
                     </h1>
                     <p className={styles.lead}>
                         One binary, one yaml, one OpenAI-compatible endpoint. Deploy LLMs, speech and vision models to your cloud or homelab,
@@ -85,26 +91,26 @@ const Landing = () => {
                     </p>
                     <div className={styles.actions}>
                         <Link to={signedIn ? "/" : "/login"} className={styles.primary}>
-                            {signedIn ? "dashboard →" : "try the console →"}
+                            {signedIn ? "dashboard" : "try the console"}
                         </Link>
                         <a href="https://docs.geniusrise.com/quickstart/" className={styles.ghost}>
-                            quickstart
+                            read the quickstart →
                         </a>
                     </div>
                     <div className={styles.stats}>
-                        <div>
+                        <div className={styles.stat}>
                             <strong>{tasks.length}</strong>
                             <span>tasks</span>
                         </div>
-                        <div>
+                        <div className={styles.stat}>
                             <strong>100k+</strong>
                             <span>models</span>
                         </div>
-                        <div>
+                        <div className={styles.stat}>
                             <strong>5</strong>
                             <span>clouds</span>
                         </div>
-                        <div>
+                        <div className={styles.stat}>
                             <strong>0</strong>
                             <span>data sent to us</span>
                         </div>
@@ -121,61 +127,48 @@ const Landing = () => {
                 </pre>
             </section>
 
-            <div className={styles.ticker} aria-hidden="true">
-                <div className={styles.tickerTrack}>
-                    {[...tasks, ...tasks].map((t: any, i: number) => (
-                        <span key={i}>
-                            {t.function_name} <i>✦</i>
-                        </span>
+            <section className={styles.section}>
+                <div className={styles.pillars}>
+                    {pillars.map(p => (
+                        <div key={p.n} className={styles.pillar}>
+                            <span className={styles.pillarN}>{p.n}</span>
+                            <h3>{p.title}</h3>
+                            <p>{p.body}</p>
+                        </div>
                     ))}
                 </div>
-            </div>
-
-            <section className={styles.pillars}>
-                {pillars.map(p => (
-                    <div key={p.n} className={styles.pillar}>
-                        <span className={styles.pillarN}>{p.n}</span>
-                        <h3>{p.title}</h3>
-                        <p>{p.body}</p>
-                    </div>
-                ))}
             </section>
 
-            <section id="tasks" className={styles.tasks}>
+            <section id="tasks" className={styles.section}>
                 <div className={styles.sectionHead}>
                     <h2>task index</h2>
-                    <span className={styles.kicker}>// {tasks.length} deployable recipes · click to open in the console</span>
+                    <span className={styles.kicker}>{tasks.length} deployable recipes</span>
                 </div>
-                {categories.map(c => (
+                {categories.map(c => {
+                    const enabled = functions[c].filter((f: any) => f.enabled)
+                    if (enabled.length === 0) return null
+                    return (
                     <div key={c} className={styles.taskGroup}>
                         <span className={styles.taskCat}>{c}</span>
-                        <Grid columns={c === "text" ? 5 : "repeat(auto-fit, minmax(180px, 1fr))"} gap="1px">
-                            {functions[c]
-                                .filter((f: any) => f.enabled)
-                                .map((f: any) => (
-                                    <Cell key={f.function_name}>
-                                        <Link to={f.link} className={styles.task}>
-                                            <span className={styles.taskCode}>{f.function_name}</span>
-                                            <span className={styles.taskName}>{f.name}</span>
-                                        </Link>
-                                    </Cell>
+                        <div className={styles.taskIndex}>
+                            {enabled.map((f: any) => (
+                                    <Link key={f.function_name} to={f.link} className={styles.task}>
+                                        <span className={styles.taskCode}>{f.function_name}</span>
+                                        <span className={styles.taskName}>{f.name}</span>
+                                    </Link>
                                 ))}
-                        </Grid>
+                        </div>
                     </div>
-                ))}
+                    )
+                })}
             </section>
 
-            <section id="how" className={styles.how}>
+            <section id="how" className={styles.section}>
                 <div className={styles.sectionHead}>
                     <h2>how it works</h2>
                 </div>
                 <div className={styles.steps}>
-                    {[
-                        ["01", "pick", "Choose a task and a model from the catalog, or bring your own weights."],
-                        ["02", "size", "A recipe catalog picks the engine, the quantization and the cheapest GPU class."],
-                        ["03", "deploy", "The gateway bootstraps in your cloud. Nodes dial out over mTLS: no inbound ports."],
-                        ["04", "call", "Point any OpenAI-compatible client at your endpoint with an API key."],
-                    ].map(([n, t, d]) => (
+                    {steps.map(([n, t, d]) => (
                         <div key={n} className={styles.step}>
                             <span>{n}</span>
                             <h4>{t}</h4>
@@ -190,8 +183,7 @@ const Landing = () => {
                 <a href="https://github.com/geniusrise/geniusrise">geniusrise/geniusrise</a>
                 <a href="https://docs.geniusrise.com">docs.geniusrise.com</a>
                 <a href="https://huggingface.co/geniusrise">huggingface.co/geniusrise</a>
-                <span className={styles.push} />
-                <span className={styles.kicker}>© {new Date().getFullYear()} geniusrise</span>
+                <span className={styles.push}>© {new Date().getFullYear()} geniusrise</span>
             </footer>
         </div>
     )

@@ -6,17 +6,16 @@ import { Button, Tabs } from "react-bulma-components"
 import { Grid, Cell } from "styled-css-grid"
 
 import { device, is4K } from "../../utils"
-import logo from "../../assets/logo.png"
 import styles from "./sidebar.module.css"
 import { functions } from "../../config/navigation"
 import { mockSignOut } from "../../mockAuth"
-import acid from "../../themes/acid"
-import ember from "../../themes/ember"
-import ice from "../../themes/ice"
-import violet from "../../themes/violet"
+import paper from "../../themes/paper"
+import fog from "../../themes/fog"
+import charcoal from "../../themes/charcoal"
+import black from "../../themes/black"
 
-const themes: any[] = [acid, ember, ice, violet]
-const themeNames = ["acid", "ember", "ice", "violet"]
+const themes: any[] = [paper, fog, charcoal, black]
+const themeNames = ["paper", "fog", "charcoal", "black"]
 
 function useTheme(theme: number) {
     const t = themes[theme % themes.length]
@@ -70,7 +69,7 @@ const Sidebar = () => {
         <div className={styles.container}>
             <div className={styles.sidebar}>
                 <div className={styles.logo}>
-                    <img src={logo} alt="logo"></img>
+                    <span className={styles.wordmark}>geniusrise</span>
                 </div>
                 <Grid columns={1}>
                     <Cell center middle>

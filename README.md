@@ -25,9 +25,9 @@ Use `yarn`, not `npm ci`: `package-lock.json` is stale, `yarn.lock` is authorita
 
 ## Look
 
-`src/edge.css` is a global skin loaded after the CSS modules: near-black base, one accent, hard corners,
-Space Grotesk for display, JetBrains Mono for metadata. Accent themes live in `src/themes/` (acid, ember, ice, violet),
-cycled from the sidebar. The old photographic banners were removed.
+`src/edge.css` is a global skin loaded after the CSS modules: minimal and borderless, whitespace and type only,
+one accent (geniusrise red `#f34960`), Space Grotesk for display, JetBrains Mono for metadata.
+Themes live in `src/themes/` (paper, fog, charcoal, black), cycled from the sidebar. The old photographic banners were removed.
 
 ## Deploy
 

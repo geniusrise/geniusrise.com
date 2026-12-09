@@ -206,3 +206,10 @@ body {
   }
 }
 /*# sourceMappingURL=sidebar.module.css.map */
+.wordmark {
+  font-family: "JetBrains Mono", "Fira Sans", monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--dark-text-color);
+}
